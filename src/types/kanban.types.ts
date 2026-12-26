@@ -7,7 +7,7 @@ export interface Task {
   description: string;
   priority: TaskPriority;
   status: TaskStatus;
-  date: string;
+  createdAt: string;
 }
 
 export type TaskAction =
