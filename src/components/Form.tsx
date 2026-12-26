@@ -32,8 +32,11 @@ export default function Form() {
   };
   return (
     <div>
-      <h1>Add Task Form</h1>
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={handleSubmit}
+        className="bg-slate-100 mx-auto max-w-2xl p-4 "
+      >
+        <h1 className="text-center text-3xl font-bold py-3">Add Task Form</h1>
         <div>
           <label>Title</label>
           <input
@@ -42,6 +45,7 @@ export default function Form() {
               setTitle(e.target.value);
               setError("");
             }}
+            className="w-full border border-green-500 p-2 focus:border-black focus:outline-none my-4"
             placeholder="Title..."
           />
         </div>
@@ -51,11 +55,15 @@ export default function Form() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description..."
+            className="w-full border border-green-500 p-2 focus:border-black focus:outline-none my-4"
           />
         </div>
         <div>
           <label>Status</label>
-          <select onChange={(e) => setStatus(e.target.value as TaskStatus)}>
+          <select
+            onChange={(e) => setStatus(e.target.value as TaskStatus)}
+            className="w-full border border-green-500 p-2 focus:border-black focus:outline-none my-4"
+          >
             <option value="todo">Todo</option>
             <option value="in-progress">In Progress</option>
             <option value="completed">Completed</option>
@@ -63,14 +71,22 @@ export default function Form() {
         </div>
         <div>
           <label>Priority</label>
-          <select onChange={(e) => setPriority(e.target.value as TaskPriority)}>
+          <select
+            onChange={(e) => setPriority(e.target.value as TaskPriority)}
+            className="w-full border border-green-500 p-2 focus:border-black focus:outline-none my-4"
+          >
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
           </select>
         </div>
         {error && <p className="text-red-500">{error}</p>}
-        <button type="submit">Add Task</button>
+        <button
+          className="w-full bg-blue-500 py-2 text-white rounded-2xl"
+          type="submit"
+        >
+          Add Task
+        </button>
       </form>
     </div>
   );
