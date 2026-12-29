@@ -1,10 +1,10 @@
-import KanbanBoard from "./components/KanbanBoard";
-import KanbanProvider from "./context/KanbanProvider";
+import AppContent from "./components/AppContent";
+import { AuthProvider } from "./context/AuthProvider";
 
 export default function App() {
   return (
-    <KanbanProvider>
-      <KanbanBoard />
-    </KanbanProvider>
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }
