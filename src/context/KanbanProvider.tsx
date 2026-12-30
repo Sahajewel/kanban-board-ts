@@ -16,6 +16,8 @@ function kanbanReducer(state: Task[], action: TaskAction): Task[] {
     case "DELETE_TASK": {
       return state.filter((item) => item.id !== action.payload);
     }
+    case "SET_TASKS":
+      return action.payload;
     default:
       return state;
   }
@@ -40,6 +42,9 @@ export default function KanbanProvider({ children }: { children: ReactNode }) {
       },
       updateTask: (task: Task) => {
         dispatch({ type: "UPDATE_TASK", payload: task });
+      },
+      setTasks: (tasks: Task[]) => {
+        dispatch({ type: "SET_TASKS", payload: tasks });
       },
       deleteTask: (id: string) => {
         dispatch({ type: "DELETE_TASK", payload: id });

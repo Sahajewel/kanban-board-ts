@@ -13,4 +13,5 @@ export interface Task {
 export type TaskAction =
   | { type: "ADD_TASK"; payload: Task }
   | { type: "UPDATE_TASK"; payload: Task }
-  | { type: "DELETE_TASK"; payload: string };
+  | { type: "DELETE_TASK"; payload: string }
+  | { type: "SET_TASKS"; payload: Task[] };

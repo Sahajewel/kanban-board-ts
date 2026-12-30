@@ -6,6 +6,7 @@ export interface KanbanContextType {
   addTask: (task: Task) => void;
   updateTask: (task: Task) => void;
   deleteTask: (id: string) => void;
+  setTasks: (tasks: Task[]) => void;
 }
 export const KanbanContext = createContext<KanbanContextType | undefined>(
   undefined,
